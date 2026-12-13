@@ -210,7 +210,7 @@ button, input { font: inherit; color: inherit; }
   background: transparent; border: 0; outline: 0;
   padding: 12px 4px;
 }
-.lead input::placeholder { color: #75747e; opacity: 1; }
+.lead input::placeholder { color: #8a8994; opacity: 1; }
 .lead input[name="store_url"] { font: 400 .9375rem var(--mono); }
 .lead__row { display: flex; flex-direction: column; gap: 8px; padding: 6px 4px 4px; }
 .lead__row input { padding-inline: 8px; font-size: 1rem; }
