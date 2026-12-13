@@ -1,0 +1,30 @@
+# Static site: no build step. Netlify serves the repo root.
+[build]
+  publish = "."
+
+# Default: HTML and unversioned CSS/JS revalidate on every visit (cheap 304s via ETag).
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+    X-Frame-Options = "DENY"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' https://connect.facebook.net; connect-src 'self' https://formspree.io https://www.facebook.com https://connect.facebook.net; img-src 'self' data: https://www.facebook.com; font-src 'self'; style-src 'self'; media-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action https://formspree.io"
+
+# Fonts never change under the same file name: cache for a year.
+[[headers]]
+  for = "/assets/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+    Access-Control-Allow-Origin = "*"
+
+[[headers]]
+  for = "/assets/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404
