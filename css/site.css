@@ -486,3 +486,17 @@ blockquote footer { margin-top: 10px; font: 400 .8125rem var(--mono); color: var
 .site-footer nav { display: flex; gap: 24px; flex-wrap: wrap; }
 .site-footer a { text-decoration: none; }
 .site-footer a:hover { color: var(--text); }
+
+/* ---------- Simple pages (privacy, 404) ---------- */
+.page { padding-block: clamp(48px, 8vw, 96px) var(--section); }
+.prose { max-width: 720px; }
+.prose h1 { font-size: clamp(2.25rem, 1.5rem + 3vw, 3.5rem); line-height: 1; letter-spacing: -.04em; font-weight: 600; }
+.prose h2 { font-size: 1.375rem; letter-spacing: -.02em; font-weight: 600; margin-top: 40px; }
+.prose p, .prose li { color: var(--muted); margin-top: 14px; }
+.prose ul { padding-left: 1.2em; }
+.prose a { color: var(--text); text-underline-offset: 3px; text-decoration-color: var(--volt); }
+.prose .meta { font: 400 .8125rem var(--mono); }
+.notfound { min-height: 60vh; display: grid; align-content: center; }
+.notfound .btn { margin-top: 32px; justify-self: start; }
+.prose h1 em { font-family: var(--serif); font-weight: 400; letter-spacing: -.015em; color: var(--volt); }
+.prose a.btn { color: var(--volt-ink); text-decoration: none; }
