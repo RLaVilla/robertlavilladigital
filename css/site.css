@@ -500,3 +500,23 @@ blockquote footer { margin-top: 10px; font: 400 .8125rem var(--mono); color: var
 .notfound .btn { margin-top: 32px; justify-self: start; }
 .prose h1 em { font-family: var(--serif); font-weight: 400; letter-spacing: -.015em; color: var(--volt); }
 .prose a.btn { color: var(--volt-ink); text-decoration: none; }
+
+/* ---------- Services (secondary to pricing: a ruled list, not cards) ---------- */
+.svcs { list-style: none; padding: 0; margin-top: 40px; border-top: 1px solid var(--line); }
+.svc {
+  display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 4px 16px;
+  padding-block: 24px; border-bottom: 1px solid var(--line);
+  transition: background-color .2s;
+}
+.svc__n { font: 400 .8125rem/1.9 var(--mono); color: var(--volt); }
+.svc h3 { font-size: clamp(1.25rem, 1.05rem + .8vw, 1.625rem); letter-spacing: -.025em; font-weight: 600; }
+.svc p { color: var(--muted); margin-top: 6px; max-width: 46em; }
+.svc__bill { grid-column: 2; font: 400 .78rem/1.4 var(--mono); color: var(--muted); margin-top: 8px; }
+.svcs__cta { margin-top: 28px; color: var(--muted); }
+.svcs__cta a { color: var(--volt); text-decoration: none; font-weight: 500; white-space: nowrap; }
+.svcs__cta a:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 860px) {
+  .svc { grid-template-columns: 4rem minmax(0, 1fr) 11rem; padding-block: 32px; align-items: baseline; }
+  .svc__bill { grid-column: auto; margin-top: 0; text-align: right; }
+  .svc:hover { background: linear-gradient(90deg, rgba(215, 255, 58, .04), transparent 70%); }
+}
