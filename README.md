@@ -5,7 +5,7 @@ Marketing site for Robert LaVilla Digital: Shopify store refreshes and new store
 ## Stack
 
 - Static HTML, CSS and vanilla JS. No framework, no build step.
-- Lead form posts to Formspree; Meta Pixel fires `Lead` after a successful submit.
+- Lead forms use Netlify Forms (form detection must be on in the Netlify project); Meta Pixel fires `Lead` after a successful submit.
 - Deployed on Netlify.
 
 ## Standards

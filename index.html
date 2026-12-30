@@ -236,7 +236,7 @@
           <p class="hero__sub">A free <strong>3-minute video review</strong> from a real developer, not a scanner. Speed, shoppability, upsells, SEO and AI search. If you want it fixed, I fix it in <strong>one day</strong>.</p>
 
           <div class="lead-wrap">
-            <form class="lead" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate data-lead-form>
+            <form class="lead" name="store-review-hero" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate data-lead-form>
               <div class="lead__url">
                 <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
                 <span class="lead__proto" aria-hidden="true">https://</span>
@@ -248,8 +248,10 @@
                 <input id="hero-email" name="email" type="email" autocomplete="email" placeholder="you@yourstore.com" required>
                 <button class="btn" type="submit">Get my free review <span class="btn__arrow" aria-hidden="true">→</span></button>
               </div>
-              <div class="lead__honeypot" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+              <div class="lead__honeypot" aria-hidden="true"><input type="text" name="bot-field" tabindex="-1" autocomplete="off"></div>
               <input type="hidden" name="source" value="hero">
+              <input type="hidden" name="event_id" value="">
+              <input type="hidden" name="subject" value="Store review request">
             </form>
             <p class="lead__status" role="status" aria-live="polite"></p>
           </div>
@@ -487,7 +489,7 @@
         <h2 class="h2" id="final-title">Want to know what's <em>costing you sales?</em></h2>
         <p class="lede">Send your store. You'll get a free 3-minute video review within 48 hours.</p>
         <div class="lead-wrap">
-          <form class="lead" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate data-lead-form>
+          <form class="lead" name="store-review-final" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate data-lead-form>
             <div class="lead__url">
               <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
               <span class="lead__proto" aria-hidden="true">https://</span>
@@ -499,8 +501,10 @@
               <input id="final-email" name="email" type="email" autocomplete="email" placeholder="you@yourstore.com" required>
               <button class="btn" type="submit">Get my free review <span class="btn__arrow" aria-hidden="true">→</span></button>
             </div>
-            <div class="lead__honeypot" aria-hidden="true"><input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+            <div class="lead__honeypot" aria-hidden="true"><input type="text" name="bot-field" tabindex="-1" autocomplete="off"></div>
             <input type="hidden" name="source" value="final">
+            <input type="hidden" name="event_id" value="">
+            <input type="hidden" name="subject" value="Store review request">
           </form>
           <p class="lead__status" role="status" aria-live="polite"></p>
         </div>
