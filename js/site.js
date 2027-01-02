@@ -149,28 +149,6 @@
     });
   });
 
-  // ---- Score ring climbs as each check scrolls into view --------------------
-  const ring = document.querySelector('[data-score-ring]');
-  const checks = document.querySelectorAll('.check[data-score]');
-  if (ring && checks.length && 'IntersectionObserver' in window) {
-    const num = ring.querySelector('.ring__num');
-    const colour = (s) => (s >= 90 ? 'var(--green)' : s >= 50 ? 'var(--amber)' : 'var(--red)');
-    const set = (s) => {
-      ring.style.setProperty('--score', s);
-      ring.style.setProperty('--ring', colour(s));
-      num.textContent = s;
-    };
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) set(Number(entry.target.dataset.score));
-        });
-      },
-      { rootMargin: '-40% 0px -50% 0px' }
-    );
-    checks.forEach((c) => io.observe(c));
-  }
-
   // ---- Video facade: load the video only when asked ------------------------
   document.querySelectorAll('[data-video-facade]').forEach((wrap) => {
     const btn = wrap.querySelector('button');
