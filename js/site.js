@@ -3,7 +3,7 @@
   'use strict';
 
   // ---- Config -------------------------------------------------------------
-  const META_PIXEL_ID = 'YOUR_PIXEL_ID'; // TODO: set the real Pixel ID
+  const META_PIXEL_ID = '947115568413249';
   const pixelEnabled = /^\d+$/.test(META_PIXEL_ID);
   const isLocal = ['localhost', '127.0.0.1'].includes(location.hostname);
 
@@ -20,6 +20,8 @@
     fbq.loaded = true;
     fbq.version = '2.0';
     fbq.queue = [];
+    // Only send the events below, not Meta's automatic button-click tracking.
+    fbq('set', 'autoConfig', false, META_PIXEL_ID);
     fbq('init', META_PIXEL_ID);
     fbq('track', 'PageView');
 
