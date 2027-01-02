@@ -38,9 +38,11 @@
   };
 
   // ---- Lead forms ---------------------------------------------------------
+  // Netlify Forms: each form is registered from the static HTML at deploy time,
+  // so every field sent must also exist as an input in index.html.
   const forms = document.querySelectorAll('[data-lead-form]');
 
-  // Accepts "store.com", "www.store.com/", "https://store.com/collections/x".
+  // Accepts "site.com", "www.site.com/", "https://site.com/about".
   const normaliseUrl = (raw) => {
     let v = raw.trim().replace(/\s+/g, '');
     if (!v) return null;
@@ -85,7 +87,7 @@
   };
 
   forms.forEach((form) => {
-    const urlInput = form.querySelector('[name="store_url"]');
+    const urlInput = form.querySelector('[name="site_url"]');
     const emailInput = form.querySelector('[name="email"]');
     const button = form.querySelector('button[type="submit"]');
 
@@ -96,35 +98,35 @@
       clearError(form);
 
       // Honeypot: bots fill hidden fields. Pretend it worked.
-      if (form.querySelector('[name="_gotcha"]').value) return showDone(form);
+      if (form.querySelector('[name="bot-field"]').value) return showDone(form);
 
-      const storeUrl = normaliseUrl(urlInput.value);
-      if (!storeUrl) return setError(form, urlInput, 'Please enter your store address, like yourstore.com');
+      const siteUrl = normaliseUrl(urlInput.value);
+      if (!siteUrl) return setError(form, urlInput, 'Please enter your website address, like yourbusiness.com');
       if (!emailInput.value.trim() || !emailInput.checkValidity()) return setError(form, emailInput, 'Please enter a valid email address.');
 
       const eventID = (crypto.randomUUID && crypto.randomUUID()) || String(Date.now()) + Math.random().toString(16).slice(2);
       const data = new FormData(form);
-      data.set('store_url', storeUrl);
+      data.set('form-name', form.getAttribute('name')); // tells Netlify which form this is
+      data.set('site_url', siteUrl);
       data.set('email', emailInput.value.trim());
       data.set('event_id', eventID); // kept for Conversions API dedup later
-      data.set('_subject', 'Store review request: ' + new URL(storeUrl).hostname);
+      data.set('subject', 'Website review request: ' + new URL(siteUrl).hostname);
 
       button.setAttribute('aria-busy', 'true');
       button.disabled = true;
 
       try {
-        if (form.action.includes('YOUR_FORM_ID')) {
-          if (!isLocal) throw new Error('Form endpoint not configured');
-          console.warn('[lead] Formspree ID not set: simulating success locally.', Object.fromEntries(data));
+        if (isLocal) {
+          console.warn('[lead] Netlify Forms only runs on Netlify: simulating success locally.', Object.fromEntries(data));
         } else {
-          const res = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
-          if (!res.ok) {
-            const body = await res.json().catch(() => ({}));
-            const msg = body.errors && body.errors.length ? body.errors.map((x) => x.message).join(' ') : 'Something went wrong.';
-            throw new Error(msg);
-          }
+          const res = await fetch('/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams(data).toString(),
+          });
+          if (!res.ok) throw new Error('Form submit failed: ' + res.status);
         }
-        track('Lead', { content_name: 'Free store review', content_category: data.get('source') }, eventID);
+        track('Lead', { content_name: 'Free website review', content_category: data.get('source') }, eventID);
         showDone(form);
       } catch (err) {
         button.removeAttribute('aria-busy');
