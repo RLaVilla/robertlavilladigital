@@ -116,13 +116,14 @@ button, input { font: inherit; color: inherit; }
 .hero { position: relative; isolation: isolate; }
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 72px; padding-block: 28px 88px; }
 .hero h1 {
-  font-size: clamp(2.75rem, 1.6rem + 5vw, 5.25rem);
+  font-size: clamp(2.5rem, 1.5rem + 4.4vw, 4.75rem);
   line-height: .95;
   letter-spacing: -.045em;
   font-weight: 600;
   text-wrap: balance;
 }
-.hero__sub { color: var(--muted); font-size: clamp(1.0625rem, 1rem + .3vw, 1.1875rem); line-height: 1.55; max-width: 34em; margin: 24px 0 32px; }
+.hero__price { margin-top: 24px; color: var(--volt); font-size: clamp(1.25rem, .95rem + 1.25vw, 1.875rem); line-height: 1.15; text-wrap: balance; letter-spacing: -.03em; font-weight: 600; }
+.hero__sub { color: var(--muted); font-size: clamp(1.0625rem, 1rem + .3vw, 1.1875rem); line-height: 1.55; max-width: 34em; margin: 16px 0 32px; }
 
 @media (min-width: 960px) {
   .hero .wrap { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: 56px; padding-block: 64px 104px; }
