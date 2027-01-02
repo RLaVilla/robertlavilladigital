@@ -81,7 +81,7 @@
       done.className = 'lead__done';
       done.tabIndex = -1;
       done.innerHTML =
-        '<h3>Got it. Your review is on the way.</h3>' +
+        '<h3>Got it. Your audit is on the way.</h3>' +
         '<p>I\'ll record your video and email it within 48 hours. Keep an eye on your inbox (and your spam folder, just in case).</p>';
       form.replaceWith(done);
       if (form === focusForm) done.focus();
@@ -92,6 +92,8 @@
     const urlInput = form.querySelector('[name="site_url"]');
     const emailInput = form.querySelector('[name="email"]');
     const button = form.querySelector('button[type="submit"]');
+
+    const label = form.querySelector('[data-btn-label]');
 
     form.addEventListener('input', () => clearError(form));
 
@@ -104,6 +106,14 @@
 
       const siteUrl = normaliseUrl(urlInput.value);
       if (!siteUrl) return setError(form, urlInput, 'Please enter your website address, like yourbusiness.com');
+
+      // Step 1 asks only for the website. The email question shows after that.
+      if (!form.classList.contains('has-url')) {
+        form.classList.add('has-url');
+        label.textContent = 'Send my free audit';
+        emailInput.focus();
+        return;
+      }
       if (!emailInput.value.trim() || !emailInput.checkValidity()) return setError(form, emailInput, 'Please enter a valid email address.');
 
       const eventID = (crypto.randomUUID && crypto.randomUUID()) || String(Date.now()) + Math.random().toString(16).slice(2);
@@ -128,7 +138,7 @@
           });
           if (!res.ok) throw new Error('Form submit failed: ' + res.status);
         }
-        track('Lead', { content_name: 'Free website review', content_category: data.get('source') }, eventID);
+        track('Lead', { content_name: 'Free website audit', content_category: data.get('source') }, eventID);
         showDone(form);
       } catch (err) {
         button.removeAttribute('aria-busy');

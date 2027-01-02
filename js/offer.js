@@ -3,3 +3,6 @@
 if (Date.now() < Date.parse('2027-02-01T00:00:00-08:00')) {
   document.documentElement.classList.add('offer-on');
 }
+
+/* Lets the CSS show the lead form one question at a time from the first paint. */
+document.documentElement.classList.add('js');

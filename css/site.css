@@ -218,6 +218,11 @@ button, input { font: inherit; color: inherit; }
 .lead input[name="store_url"] { font: 400 .9375rem var(--mono); }
 .lead__row { display: flex; flex-direction: column; gap: 8px; padding: 6px 4px 4px; }
 .lead__row input { padding-inline: 8px; font-size: 1rem; }
+/* Website first, then email. The html.js class is set in offer.js, so without JS both fields show. */
+.lead__ask { padding: 8px 8px 0; font-weight: 500; }
+.js .lead:not(.has-url) .lead__ask,
+.js .lead:not(.has-url) .lead__row input { display: none; }
+.js .lead:not(.has-url) .btn { flex: 1; }
 .lead__honeypot { display: none; }
 .btn {
   display: inline-flex; justify-content: center; align-items: center; gap: 8px;
@@ -234,7 +239,9 @@ button, input { font: inherit; color: inherit; }
 .btn__arrow { transition: transform .2s var(--ease); }
 .btn:hover .btn__arrow { transform: translateX(3px); }
 @media (min-width: 520px) {
-  .lead__row { flex-direction: row; align-items: center; }
+  .lead__row { flex-flow: row wrap; align-items: center; }
+  .lead__row input { flex: 1; width: auto; }
+  .lead__ask { flex: 0 0 100%; }
 }
 .lead__fine {
   display: flex; flex-wrap: wrap; gap: 6px 18px;
