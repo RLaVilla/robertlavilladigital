@@ -42,7 +42,7 @@
   // so every field sent must also exist as an input in index.html.
   const forms = document.querySelectorAll('[data-lead-form]');
 
-  // Accepts "store.com", "www.store.com/", "https://store.com/collections/x".
+  // Accepts "site.com", "www.site.com/", "https://site.com/about".
   const normaliseUrl = (raw) => {
     let v = raw.trim().replace(/\s+/g, '');
     if (!v) return null;
@@ -87,7 +87,7 @@
   };
 
   forms.forEach((form) => {
-    const urlInput = form.querySelector('[name="store_url"]');
+    const urlInput = form.querySelector('[name="site_url"]');
     const emailInput = form.querySelector('[name="email"]');
     const button = form.querySelector('button[type="submit"]');
 
@@ -100,17 +100,17 @@
       // Honeypot: bots fill hidden fields. Pretend it worked.
       if (form.querySelector('[name="bot-field"]').value) return showDone(form);
 
-      const storeUrl = normaliseUrl(urlInput.value);
-      if (!storeUrl) return setError(form, urlInput, 'Please enter your store address, like yourstore.com');
+      const siteUrl = normaliseUrl(urlInput.value);
+      if (!siteUrl) return setError(form, urlInput, 'Please enter your website address, like yourbusiness.com');
       if (!emailInput.value.trim() || !emailInput.checkValidity()) return setError(form, emailInput, 'Please enter a valid email address.');
 
       const eventID = (crypto.randomUUID && crypto.randomUUID()) || String(Date.now()) + Math.random().toString(16).slice(2);
       const data = new FormData(form);
       data.set('form-name', form.getAttribute('name')); // tells Netlify which form this is
-      data.set('store_url', storeUrl);
+      data.set('site_url', siteUrl);
       data.set('email', emailInput.value.trim());
       data.set('event_id', eventID); // kept for Conversions API dedup later
-      data.set('subject', 'Store review request: ' + new URL(storeUrl).hostname);
+      data.set('subject', 'Website review request: ' + new URL(siteUrl).hostname);
 
       button.setAttribute('aria-busy', 'true');
       button.disabled = true;
@@ -126,7 +126,7 @@
           });
           if (!res.ok) throw new Error('Form submit failed: ' + res.status);
         }
-        track('Lead', { content_name: 'Free store review', content_category: data.get('source') }, eventID);
+        track('Lead', { content_name: 'Free website review', content_category: data.get('source') }, eventID);
         showDone(form);
       } catch (err) {
         button.removeAttribute('aria-busy');
